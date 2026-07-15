@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>កម្មវិធីចុះឈ្មោះសិក្ខាកាម & Dashboard វិភាគ</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Google Fonts: Kantumruy Pro សម្រាប់អក្សរខ្មែរស្អាតទាន់សម័យ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Kantumruy Pro', 'Plus Jakarta Sans', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        
+        <!-- Header Section -->
+        <header class="mb-8 text-center md:text-left border-b border-slate-200 pb-6">
+            <h1 class="text-3xl font-bold text-slate-900 flex items-center justify-center md:justify-start gap-2">
+                <span class="text-indigo-600">🚀</span> វគ្គសិក្សាខ្លី៖ ការបង្កើត Mini App
+            </h1>
+            <p class="text-slate-500 mt-2 text-sm md:text-base">
+                ទំព័រចុះឈ្មោះសិក្ខាកាម និងបង្ហាញរបាយការណ៍ស្វ័យប្រវត្តិតាមរយៈ Chart.js (Supabase Ready JSON)
+            </p>
+        </header>
+
+        <!-- Main Layout (Responsive Grid) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Left Side: Registration Form (5 Columns) -->
+            <div class="lg:col-span-5 bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <div class="flex items-center gap-2 mb-6 border-b border-slate-100 pb-3">
+                    <span class="p-2 bg-indigo-50 text-indigo-600 rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+                        </svg>
+                    </span>
+                    <h2 class="text-xl font-bold text-slate-800">ទម្រង់ចុះឈ្មោះសិក្ខាកាម</h2>
+                </div>
+
+                <!-- Registration Form -->
+                <form id="registrationForm" class="space-y-5">
+                    
+                    <!-- Full Name -->
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">ឈ្មោះពេញ <span class="text-red-500">*</span></label>
+                        <input type="text" id="fullName" required placeholder="ឧ. សុខ ពិសិដ្ឋ"
+                            class="w-full px-4 py-2.5 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition duration-150">
+                    </div>
+
+                    <!-- Phone Number -->
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">លេខទូរស័ព្ទ <span class="text-red-500">*</span></label>
+                        <input type="tel" id="phoneNumber" required placeholder="ឧ. 012 345 678"
+                            class="w-full px-4 py-2.5 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition duration-150">
+                    </div>
+
+                    <!-- Computer Level (Radio buttons) -->
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">កម្រិតកុំព្យូទ័រ</label>
+                        <div class="grid grid-cols-3 gap-3">
+                            <label class="flex items-center justify-center p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 transition duration-150 relative">
+                                <input type="radio" name="computerLevel" value="basic" checked class="sr-only peer">
+                                <div class="peer-checked:text-indigo-600 peer-checked:border-indigo-500 border border-transparent rounded-lg absolute inset-0 pointer-events-none transition duration-150"></div>
+                                <span class="text-sm font-medium text-slate-600 peer-checked:text-indigo-600">ទាប</span>
+                            </label>
+                            <label class="flex items-center justify-center p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 transition duration-150 relative">
+                                <input type="radio" name="computerLevel" value="medium" class="sr-only peer">
+                                <div class="peer-checked:text-indigo-600 peer-checked:border-indigo-500 border border-transparent rounded-lg absolute inset-0 pointer-events-none transition duration-150"></div>
+                                <span class="text-sm font-medium text-slate-600 peer-checked:text-indigo-600">មធ្យម</span>
+                            </label>
+                            <label class="flex items-center justify-center p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 transition duration-150 relative">
+                                <input type="radio" name="computerLevel" value="advanced" class="sr-only peer">
+                                <div class="peer-checked:text-indigo-600 peer-checked:border-indigo-500 border border-transparent rounded-lg absolute inset-0 pointer-events-none transition duration-150"></div>
+                                <span class="text-sm font-medium text-slate-600 peer-checked:text-indigo-600">ខ្លាំង</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- AI Tools (Checkboxes) -->
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">ប្រភេទ AI & AI Tools (ស្គាល់ / ធ្លាប់ប្រើ)</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="flex items-center gap-2 p-2.5 border border-slate-100 rounded-lg hover:bg-slate-50 cursor-pointer">
+                                <input type="checkbox" name="aiTools" value="chatgpt" class="w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500">
+                                <span class="text-sm text-slate-600">ChatGPT</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-2.5 border border-slate-100 rounded-lg hover:bg-slate-50 cursor-pointer">
+                                <input type="checkbox" name="aiTools" value="gemini" class="w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500">
+                                <span class="text-sm text-slate-600">Gemini</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-2.5 border border-slate-100 rounded-lg hover:bg-slate-50 cursor-pointer">
+                                <input type="checkbox" name="aiTools" value="claude" class="w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500">
+                                <span class="text-sm text-slate-600">Claude AI</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-2.5 border border-slate-100 rounded-lg hover:bg-slate-50 cursor-pointer">
+                                <input type="checkbox" name="aiTools" value="copilot" class="w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500">
+                                <span class="text-sm text-slate-600">Copilot</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Dev & Cloud Tools (Checkboxes) -->
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">Dev Tools & Cloud (ស្គាល់ / ធ្លាប់ប្រើ)</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="flex items-center gap-2 p-2.5 border border-slate-100 rounded-lg hover:bg-slate-50 cursor-pointer">
+                                <input type="checkbox" name="devTools" value="github" class="w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500">
+                                <span class="text-sm text-slate-600">GitHub</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-2.5 border border-slate-100 rounded-lg hover:bg-slate-50 cursor-pointer">
+                                <input type="checkbox" name="devTools" value="vercel" class="w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500">
+                                <span class="text-sm text-slate-600">Vercel</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-2.5 border border-slate-100 rounded-lg hover:bg-slate-50 cursor-pointer">
+                                <input type="checkbox" name="devTools" value="supabase" class="w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500">
+                                <span class="text-sm text-slate-600" style="color: #3ecf8e; font-weight: 600;">Supabase</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-2.5 border border-slate-100 rounded-lg hover:bg-slate-50 cursor-pointer">
+                                <input type="checkbox" name="devTools" value="netlify" class="w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500">
+                                <span class="text-sm text-slate-600">Netlify</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" 
+                        class="w-full bg-indigo-600 text-white font-medium py-3 rounded-lg hover:bg-indigo-700 transition duration-150 flex items-center justify-center gap-2 shadow-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-8.707l-3-3a1 1 0 00-1.414 1.414L10.586 9H7a1 1 0 100 2h3.586l-1.293 1.293a1 1 0 101.414 1.414l3-3a1 1 0 000-1.414z" clip-rule="evenodd" />
+                        </svg>
+                        ចុះឈ្មោះចូលរៀន
+                    </button>
+                </form>
+
+                <!-- Visual Toast Notification Success -->
+                <div id="toastSuccess" class="hidden mt-4 p-4 bg-emerald-50 text-emerald-800 rounded-lg border border-emerald-100 text-sm flex items-center gap-2">
+                    <svg class="h-5 w-5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span>ចុះឈ្មោះបានជោគជ័យ! ទិន្នន័យត្រូវបានបញ្ចូលទៅក្នុង Local Memory និងបង្ហាញនៅលើ Console។</span>
+                </div>
+            </div>
+
+            <!-- Right Side: Dashboard & Chart (7 Columns) -->
+            <div class="lg:col-span-7 space-y-6">
+                
+                <!-- KPI Analytics cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                        <span class="text-sm font-medium text-slate-400">ចំនួនសិក្ខាកាមសរុប</span>
+                        <div class="flex items-baseline gap-2 mt-2">
+                            <span id="totalRegistrantsCount" class="text-3xl font-bold text-slate-800">0</span>
+                            <span class="text-sm font-medium text-indigo-600">នាក់</span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                        <span class="text-sm font-medium text-slate-400">ឧបករណ៍និយមប្រើជាងគេ</span>
+                        <div class="flex items-baseline gap-2 mt-2">
+                            <span id="popularTool" class="text-xl font-bold text-slate-800">-</span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                        <span class="text-sm font-medium text-slate-400">កម្រិតកុំព្យូទ័រ (ខ្លាំង)</span>
+                        <div class="flex items-baseline gap-2 mt-2">
+                            <span id="advancedComputerCount" class="text-3xl font-bold text-emerald-600">0</span>
+                            <span class="text-sm font-medium text-emerald-600">នាក់</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chart Container Card -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <div class="flex items-center justify-between mb-6 border-b border-slate-100 pb-3">
+                        <h2 class="text-lg font-bold text-slate-800">ក្រាបស្ថិតិឧបករណ៍ដែលសិក្ខាកាមស្គាល់ (Real-time Chart)</h2>
+                        <span class="text-xs font-semibold px-2.5 py-1 bg-indigo-50 text-indigo-700 rounded-full">Chart.js</span>
+                    </div>
+                    <div class="relative h-64 md:h-80 w-full">
+                        <canvas id="toolsChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Supabase Schema Preview & Live Console -->
+                <div class="bg-slate-900 text-slate-300 p-6 rounded-2xl shadow-sm border border-slate-800">
+                    <div class="flex items-center justify-between mb-4 border-b border-slate-800 pb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                            <h2 class="text-sm font-bold text-white tracking-wider uppercase">ទម្រង់ JSON Payload (Supabase Database Ready)</h2>
+                        </div>
+                        <span class="text-xs text-slate-500">console.log() simulation</span>
+                    </div>
+                    
+                    <p class="text-xs text-slate-400 mb-3">
+                        នៅពេលចុចប៊ូតុង "ចុះឈ្មោះ" ប្រព័ន្ធនឹងបំលែងទិន្នន័យពី Form ទៅជាទម្រង់ JSON Model ខាងក្រោម ដែលត្រៀមរួចជាស្រេចសម្រាប់បាញ់ចូល Supabase API៖
+                    </p>
+
+                    <div class="bg-slate-950 p-4 rounded-lg overflow-x-auto border border-slate-800">
+                        <pre class="text-xs text-emerald-400 font-mono" id="jsonPayloadDisplay">// សូមចុះឈ្មោះ ដើម្បីមើលរចនាសម្ព័ន្ធទិន្នន័យជាក់ស្តែង...</pre>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JavaScript Logic Section -->
+    <script>
+        // 1. Mock Data: ទិន្នន័យគំរូ ៦ នាក់ដើម្បីឱ្យក្រាបមានរូបរាងស្អាតតាំងពីដំបូង
+        let registrantsMemory = [
+            { id: 1, full_name: "សុខ ជា", phone: "012345678", computer_level: "medium", ai_tools: ["chatgpt", "gemini"], dev_tools: ["github", "netlify"] },
+            { id: 2, full_name: "ចាន់ សុភ័ក្ត្រ", phone: "098765432", computer_level: "advanced", ai_tools: ["chatgpt", "claude", "copilot"], dev_tools: ["github", "supabase", "vercel"] },
+            { id: 3, full_name: "លី ដាវីន", phone: "011223344", computer_level: "basic", ai_tools: ["chatgpt"], dev_tools: ["github"] },
+            { id: 4, full_name: "កែវ សោភា", phone: "088665544", computer_level: "medium", ai_tools: ["chatgpt", "gemini"], dev_tools: ["github", "supabase"] },
+            { id: 5, full_name: "ម៉ៅ វិបុល", phone: "077889900", computer_level: "advanced", ai_tools: ["chatgpt", "copilot"], dev_tools: ["github", "vercel", "netlify"] },
+            { id: 6, full_name: "ហេង ស្រីណែត", phone: "096554433", computer_level: "medium", ai_tools: ["gemini"], dev_tools: ["github"] }
+        ];
+
+        // 2. Global variables សម្រាប់គ្រប់គ្រង Chart.js object
+        let toolsChart;
+
+        // 3. គណនាទិន្នន័យឧបករណ៍នីមួយៗ និងបង្ហាញលើ Dashboard
+        function calculateStats() {
+            // បង្កើត Object សម្រាប់រាប់ចំនួនឧបករណ៍នីមួយៗ
+            const counts = {
+                chatgpt: 0, gemini: 0, claude: 0, copilot: 0,
+                github: 0, vercel: 0, supabase: 0, netlify: 0
+            };
+
+            let advancedCount = 0;
+
+            registrantsMemory.forEach(student => {
+                // រាប់កម្រិតកុំព្យូទ័រ
+                if(student.computer_level === 'advanced') {
+                    advancedCount++;
+                }
+                // រាប់ AI Tools
+                if (student.ai_tools && Array.isArray(student.ai_tools)) {
+                    student.ai_tools.forEach(tool => {
+                        if(counts[tool] !== undefined) counts[tool]++;
+                    });
+                }
+                // រាប់ Dev Tools
+                if (student.dev_tools && Array.isArray(student.dev_tools)) {
+                    student.dev_tools.forEach(tool => {
+                        if(counts[tool] !== undefined) counts[tool]++;
+                    });
+                }
+            });
+
+            // រកមើលឧបករណ៍ណាដែលពេញនិយមជាងគេ
+            let popular = "-";
+            let maxCount = 0;
+            const toolNamesMap = {
+                chatgpt: "ChatGPT", gemini: "Gemini", claude: "Claude AI", copilot: "Copilot",
+                github: "GitHub", vercel: "Vercel", supabase: "Supabase", netlify: "Netlify"
+            };
+
+            for(const [key, val] of Object.entries(counts)) {
+                if(val > maxCount) {
+                    maxCount = val;
+                    popular = toolNamesMap[key];
+                }
+            }
+
+            // បញ្ចូលតម្លៃទៅក្នុង UI Cards
+            document.getElementById('totalRegistrantsCount').innerText = registrantsMemory.length;
+            document.getElementById('advancedComputerCount').innerText = advancedCount;
+            document.getElementById('popularTool').innerText = popular + ` (${maxCount} នាក់)`;
+
+            return counts;
+        }
+
+        // 4. បង្កើត ឬ ធ្វើបច្ចុប្បន្នភាពក្រាបស្ថិតិ (Chart.js Rendering)
+        function renderChart() {
+            const dataCounts = calculateStats();
+            const ctx = document.getElementById('toolsChart').getContext('2d');
+
+            // ប្រសិនបើមានក្រាបចាស់ រួចហើយ ត្រូវដកចេញ (Destroy) ដើម្បីកុំឱ្យជាន់គ្នាពេល Update ថ្មី
+            if (toolsChart) {
+                toolsChart.destroy();
+            }
+
+            // បង្កើតក្រាបប្រភេទ Horizontal Bar Chart
+            toolsChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['ChatGPT', 'Gemini', 'Claude AI', 'Copilot', 'GitHub', 'Vercel', 'Supabase', 'Netlify'],
+                    datasets: [{
+                        label: 'ចំនួនសិក្ខាកាមដែលស្គាល់/ប្រើប្រាស់ (នាក់)',
+                        data: [
+                            dataCounts.chatgpt,
+                            dataCounts.gemini,
+                            dataCounts.claude,
+                            dataCounts.copilot,
+                            dataCounts.github,
+                            dataCounts.vercel,
+                            dataCounts.supabase,
+                            dataCounts.netlify
+                        ],
+                        backgroundColor: [
+                            'rgba(99, 102, 241, 0.85)',  // ChatGPT (Indigo)
+                            'rgba(59, 130, 246, 0.85)',  // Gemini (Blue)
+                            'rgba(249, 115, 22, 0.85)',  // Claude (Orange)
+                            'rgba(14, 165, 233, 0.85)',  // Copilot (Sky)
+                            'rgba(31, 41, 55, 0.85)',    // GitHub (Dark)
+                            'rgba(139, 92, 246, 0.85)',  // Vercel (Purple)
+                            'rgba(16, 185, 129, 0.85)',  // Supabase (Emerald)
+                            'rgba(236, 72, 153, 0.85)'   // Netlify (Pink)
+                        ],
+                        borderRadius: 6,
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y', // ប្តូរទៅជាក្រាបផ្តេក ដើម្បីងាយមើលលើទូរស័ព្ទ
+                    plugins: {
+                        legend: {
+                            display: false // លាក់ legend ព្រោះមាន label រៀបរាប់ស្រាប់
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1,
+                                font: {
+                                    family: 'Kantumruy Pro'
+                                }
+                            },
+                            grid: {
+                                color: '#f1f5f9'
+                            }
+                        },
+                        y: {
+                            ticks: {
+                                font: {
+                                    family: 'Kantumruy Pro',
+                                    weight: 'bold'
+                                }
+                            },
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // 5. ចាប់យក Event ពេលចុច Submit Form
+        document.getElementById('registrationForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // ការពារកុំឱ្យ Page Reload
+
+            // ទាញយកទិន្នន័យពី Form Inputs
+            const fullName = document.getElementById('fullName').value.trim();
+            const phone = document.getElementById('phoneNumber').value.trim();
+            
+            // កម្រិតកុំព្យូទ័រ
+            const computerLevel = document.querySelector('input[name="computerLevel"]:checked').value;
+            
+            // AI Tools (ប្រមូលតម្លៃ Checkbox ទាំងអស់ចូលក្នុង Array)
+            const aiTools = [];
+            document.querySelectorAll('input[name="aiTools"]:checked').forEach(cb => {
+                aiTools.push(cb.value);
+            });
+
+            // Dev & Cloud Tools (ប្រមូលតម្លៃ Checkbox ទាំងអស់ចូលក្នុង Array)
+            const devTools = [];
+            document.querySelectorAll('input[name="devTools"]:checked').forEach(cb => {
+                devTools.push(cb.value);
+            });
+
+            // 6. បង្កើតជា JavaScript Object (Supabase Table Column Structure Ready)
+            const payload = {
+                full_name: fullName,
+                phone: phone,
+                computer_level: computerLevel,
+                ai_tools: aiTools,
+                dev_tools: devTools,
+                created_at: new Date().toISOString() // ត្រៀមពេលមាន DB ពិត
+            };
+
+            // បង្ហាញក្នុង Console ឱ្យសិក្ខាកាមបានឃើញ
+            console.log("%c[Supabase Payload]:", "color: #3ecf8e; font-weight: bold; font-size: 13px;", payload);
+
+            // បង្ហាញ JSON Payload លើ UI ក្នុងប្រអប់ Code Preview
+            const jsonString = JSON.stringify(payload, null, 2);
+            document.getElementById('jsonPayloadDisplay').textContent = jsonString;
+
+            // 7. បន្ថែមទិន្នន័យចូលក្នុង Local Memory Array និងធ្វើបច្ចុប្បន្នភាព Dashboard ភ្លាមៗ
+            registrantsMemory.push({
+                id: registrantsMemory.length + 1,
+                ...payload
+            });
+
+            // ធ្វើបច្ចុប្បន្នភាព Dashboard និងក្រាប
+            renderChart();
+
+            // បង្ហាញ Toast សារជូនដំណឹងជោគជ័យ
+            const toast = document.getElementById('toastSuccess');
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 5000);
+
+            // សម្អាត Form (Reset inputs)
+            document.getElementById('registrationForm').reset();
+            // កំណត់ទម្រង់វិទ្យុ (Radio) ទៅ 'basic' ឡើងវិញតាមលំនាំដើម
+            document.querySelector('input[name="computerLevel"][value="basic"]').checked = true;
+        });
+
+        // 8. ដំណើរការ render ក្រាបលើកដំបូងពេលទំព័រដើមដំណើរការ
+        window.onload = function() {
+            renderChart();
+        };
+    </script>
+</body>
+</html>
